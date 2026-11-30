@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    --font-sans: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars for smartboard ergonomics */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* Smartboard canvas touch prevention while drawing */
+.touch-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ruled and grid whiteboard patterns */
+.board-pattern-ruled {
+  background-image: linear-gradient(to bottom, transparent 39px, rgba(14, 116, 144, 0.16) 40px);
+  background-size: 100% 40px;
+}
+
+.board-pattern-grid {
+  background-image:
+    linear-gradient(to right, rgba(14, 116, 144, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 116, 144, 0.13) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.board-pattern-ruled-dark {
+  background-image: linear-gradient(to bottom, transparent 39px, rgba(255, 255, 255, 0.16) 40px);
+  background-size: 100% 40px;
+}
+
+.board-pattern-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
